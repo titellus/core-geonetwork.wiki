@@ -11,7 +11,7 @@
 * DateTime
  * Index / Add timezone. Value in index is in UTC. https://github.com/geonetwork/core-geonetwork/blob/develop/domain/src/main/java/org/fao/geonet/domain/ISODate.java
 
-* Log search / Keep or drop ?
+* Log search / Keep or drop ? Maybe analyze Solr log instead - all requests made using GET contains parameters.
 
 * What to do when Solr is down ? Client side alert
 
