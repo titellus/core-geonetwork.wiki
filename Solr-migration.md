@@ -3,6 +3,9 @@
 * Search results
  * After search, some extra info must be added to the Document (eg. geonet:info/edit indicate if the document can be edited). See buildPrivilegesMetadataInfo in https://github.com/geonetwork/core-geonetwork/blob/develop/core/src/main/java/org/fao/geonet/kernel/search/LuceneSearcher.java#L367
 
+* Indexing
+ * Add method to increase popularity, rating (one field in the doc without reindexing the full doc)
+
 * Selection 
  * Client side / Add q parameter to select the records matching a specific query. Not related to seesion last search anymore. See SelectionManager
 
