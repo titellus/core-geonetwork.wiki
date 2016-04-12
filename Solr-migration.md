@@ -30,6 +30,26 @@
 * Field constants - Move all Solr fields in one class in a module that all other modules can access https://github.com/geonetwork/core-geonetwork/blob/develop/core/src/main/java/org/fao/geonet/kernel/search/LuceneIndexField.java and https://github.com/geonetwork/core-geonetwork/blob/develop/core/src/main/java/org/fao/geonet/constants/Geonet.java#L624
 * Client / Drop all ```@json``` and drop this mode in favour of _content_type
 
+## Experiments
+
+* Highlighting (https://cwiki.apache.org/confluence/display/solr/Standard+Highlighter)
+
+eg. http://localhost:8984/solr/catalog_srv_shard1_replica1/select?q=map&rows=1&wt=json&indent=true&hl=true&hl.fl=resource*&hl.simple.pre=%3Cstrong%3E&hl.simple.post=%3C%2Fstrong%3E
+
+Response contains:
+```
+document....
+},
+  highlighting: {
+    501: {
+      resourceAbstract: [
+        "Use this template to describe a static <strong>map</strong> (eg. PDF or image) or an interactive <strong>map</strong> (eg. WMC)."
+      ]
+    }
+  }
+```
+
+
 ## Future improvements
 
 * Client side: move away from Wro4j to Brunch ?
