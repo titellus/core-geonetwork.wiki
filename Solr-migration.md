@@ -1,4 +1,5 @@
 * Issues:
+ * Selection / Client side / Add q parameter to select the records matching a specific query. Not related to seesion last search anymore. See SelectionManager
  * DateTime
   * Index / Add timezone. Value in index is in UTC.
   * https://github.com/geonetwork/core-geonetwork/blob/develop/domain/src/main/java/org/fao/geonet/domain/ISODate.java
