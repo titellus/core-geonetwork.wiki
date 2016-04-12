@@ -49,6 +49,8 @@ document....
   }
 ```
 
+Note: Field MUST be tokenized. eg. does not work with String, should use text_general type.
+
 
 ## Future improvements
 
