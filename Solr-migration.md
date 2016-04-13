@@ -2,6 +2,7 @@
 
 * Solr proxy
 - [ ] Add access to spell http://localhost:8984/solr/catalog_srv_shard1_replica1/spell?q=nord&spellcheck=true&spellcheck.collateParam.q.op=AND
+- [ ] Add a search on all type of resources (metadata and features)
 
 * Search 
 - [ ] Parameters / No default set. Client needs to define all (before, search defaults on isTemplate:n)
