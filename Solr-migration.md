@@ -1,58 +1,13 @@
-# On going work:
 
-* Solr proxy
-- [ ] Add access to spell http://localhost:8984/solr/catalog_srv_shard1_replica1/spell?q=nord&spellcheck=true&spellcheck.collateParam.q.op=AND
-- [ ] Add a search on all type of resources (metadata and features)
+# Experiments
 
-* Search 
-- [ ] Parameters / No default set. Client needs to define all (before, search defaults on isTemplate:n)
-- [ ] Server / Response / After search, some extra info must be added to the Document (eg. geonet:info/edit indicate if the document can be edited). See buildPrivilegesMetadataInfo in https://github.com/geonetwork/core-geonetwork/blob/develop/core/src/main/java/org/fao/geonet/kernel/search/LuceneSearcher.java#L367
-- [ ] Server / Response / Can we have complex JSON object in response instead of only flat structure ?
-- [ ] Client / SolrRequestManager should use /features or /records depending on the type of resources to query see https://github.com/titellus/core-geonetwork/blob/solr/solr/solr-bridge/src/main/java/org/fao/geonet/solr/SolrHTTPProxy.java#L88
-- [ ] Client / Can not sort on multivalue field (eg. denominator)
-
-
-* Indexing
-- [ ] Server / Add method to increase popularity, rating (one field in the doc without reindexing the full doc)
-
-* Selection 
-- [ ] Client side / Add q parameter to select the records matching a specific query. Not related to seesion last search anymore. See SelectionManager
-
-* Relation 
-- [ ] Editor / Update field name in relation panel
-
-
-* OAIPMH
-- [ ] Add Solr support in Lib. Needs query to tests.
-
-* DateTime
-- [ ] Index / Add timezone. Value in index is in UTC. https://github.com/geonetwork/core-geonetwork/blob/develop/domain/src/main/java/org/fao/geonet/domain/ISODate.java
-
-* Log search / Keep or drop ? Maybe analyze Solr log instead - all requests made using GET contains parameters.
-
-* What to do when Solr is down ? Client side alert. Error on startup if Solr down
-
-* Multilingual indexing
-
-* CSW 
-- [ ] GetDomain / RangeValues is now unsupported (not that important)
-- [ ] Config / Review mapping to solr field
-
-## Cleaning
-
-- [ ] Remove Lucene* (ie. deps, index, config)
-- [ ] Field constants - Move all Solr fields in one class in a module that all other modules can access https://github.com/geonetwork/core-geonetwork/blob/develop/core/src/main/java/org/fao/geonet/kernel/search/LuceneIndexField.java and https://github.com/geonetwork/core-geonetwork/blob/develop/core/src/main/java/org/fao/geonet/constants/Geonet.java#L624
-- [ ] Client / Drop all ```@json``` and drop this mode in favour of _content_type
-
-## Experiments
-
-### Fine tuned queries
+## Fine tuned queries
 
 
 ![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWNDhuSS04YlVYN2s)
 
 
-### Spellcheck
+## Spellcheck
 
 See https://cwiki.apache.org/confluence/display/solr/Spell+Checking
 
@@ -99,7 +54,7 @@ Spell check also works on phrase
 * Add suggester (and not only spellcheck) ie. suggest element even if spelling is correct (currently only suggestions when user types something wrong/close to terms
 
 
-### Highlighting
+## Highlighting
 
 See https://cwiki.apache.org/confluence/display/solr/Standard+Highlighter
 
@@ -123,6 +78,68 @@ Note: Field MUST be tokenized. eg. does not work with String, should use text_ge
 
 ![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWa1g5QW5LZUczaEE)
 
+
+
+# Solr migration
+
+## Solr proxy
+
+* Spell checker is available at URL http://localhost:8080/geonetwork/srv/api/0.1/search/records/spell?q=urban%20atlas%20%2Bitaly&wt=json&row=0 and could probably be combined with /search/records in solconfig.xml
+* Add a search on all type of resources (metadata and features): maybe we should have /search (to search on all) and /search/records to limit to metadata ? The /search should add a ```(+docType:metadata +_op(...)) -docType:metadata``` for privileges ?
+
+## Search
+
+ 
+* Parameters / No default set. Client needs to define all (before, search defaults on isTemplate:n)
+* Server / Response / After search, some extra info must be added to the Document (eg. geonet:info/edit indicate if the document can be edited, selected). See buildPrivilegesMetadataInfo in https://github.com/geonetwork/core-geonetwork/blob/develop/core/src/main/java/org/fao/geonet/kernel/search/LuceneSearcher.java#L367
+ * Deprecate SelectionManager.updateMDResult
+* Server / Response / Can we have complex JSON object in response instead of only flat structure ?
+* Client / SolrRequestManager should use /features or /records depending on the type of resources to query see https://github.com/titellus/core-geonetwork/blob/solr/solr/solr-bridge/src/main/java/org/fao/geonet/solr/SolrHTTPProxy.java#L88
+* Client / Can not sort on multivalue field (eg. denominator)
+
+
+
+
+## Indexing
+
+* Server / Add method to increase popularity, rating (one field in the doc without reindexing the full doc)
+* Deprecate SearchManager
+
+
+## Selection 
+
+* Client side / Add q parameter to select the records matching a specific query. Not related to seesion last search anymore. See SelectionManager
+
+## Relation 
+
+* Editor / Update field name in relation panel
+
+
+## Search services
+
+### OAIPMH
+* Add Solr support in Lib. Needs query to tests.
+
+### CSW
+
+* GetDomain / RangeValues is now unsupported (not that important)
+* Config / Review mapping to solr field
+
+
+## Misc
+
+* DateTime
+ * Index / Add timezone. Value in index is in UTC. https://github.com/geonetwork/core-geonetwork/blob/develop/domain/src/main/java/org/fao/geonet/domain/ISODate.java
+* Log search / Keep or drop ? Maybe analyze Solr log instead - all requests made using GET contains parameters.
+* What to do when Solr is down ? Client side alert. Error on startup if Solr down
+* Multilingual indexing
+
+
+## Cleaning
+
+* Remove Lucene* (ie. deps, index, config)
+* Field constants - Move all Solr fields in one class in a module that all other modules can access https://github.com/geonetwork/core-geonetwork/blob/develop/core/src/main/java/org/fao/geonet/kernel/search/LuceneIndexField.java and https://github.com/geonetwork/core-geonetwork/blob/develop/core/src/main/java/org/fao/geonet/constants/Geonet.java#L624
+* Client / Drop all ```@json``` and drop this mode in favour of _content_type
 
 
 ## Future improvements
