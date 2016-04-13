@@ -113,7 +113,7 @@ TODO
 
 ## Indexing
 
-* Server / Add method to increase popularity, rating (one field in the doc without reindexing the full doc)
+* Server / Add method to increase popularity, rating (one field in the doc without reindexing the full doc) See Atomic updates https://cwiki.apache.org/confluence/display/solr/Updating+Parts+of+Documents
 * Deprecate SearchManager
 
 
