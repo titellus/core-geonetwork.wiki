@@ -41,7 +41,40 @@
 
 ## Experiments
 
-* Highlighting (https://cwiki.apache.org/confluence/display/solr/Standard+Highlighter)
+### Spellcheck
+
+http://localhost:8984/solr/catalog_srv_shard1_replica1/spell?q=bosin&spellcheck=true&spellcheck.collateParam.q.op=AND
+
+
+```
+<response>
+<result name="response" numFound="0" start="0"/>
+<lst name="spellcheck">
+ <lst name="suggestions">
+  <lst name="bosin">
+  <int name="numFound">1</int>
+  <int name="startOffset">0</int>
+  <int name="endOffset">5</int>
+  <int name="origFreq">0</int>
+  <arr name="suggestion">
+   <lst>
+    <str name="word">basins</str>
+    <int name="freq">1</int>
+   </lst>
+  </arr>
+ </lst>
+</lst>
+<bool name="correctlySpelled">false</bool>
+<lst name="collations">
+ <lst name="collation">
+  <str name="collationQuery">basins</str>
+  <int name="hits">1</int>
+  <lst name="misspellingsAndCorrections">
+  <str name="bosin">basins</str>
+```
+
+
+### Highlighting (https://cwiki.apache.org/confluence/display/solr/Standard+Highlighter)
 
 eg. http://localhost:8984/solr/catalog_srv_shard1_replica1/select?q=map&rows=1&wt=json&indent=true&hl=true&hl.fl=resource*&hl.simple.pre=%3Cstrong%3E&hl.simple.post=%3C%2Fstrong%3E
 
