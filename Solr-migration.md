@@ -46,6 +46,12 @@
 
 ## Experiments
 
+### Fine tuned queries
+
+
+![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWNDhuSS04YlVYN2s)
+
+
 ### Spellcheck
 
 See https://cwiki.apache.org/confluence/display/solr/Spell+Checking
@@ -84,8 +90,13 @@ Config in solrconfig.xml.
 
 ![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWNm9FZGNUSzZrazg)
 
+Spell check also works on phrase
+
+![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWTWpvV1NncUNCRUU)
+
 * "Also don't forget to build the spellcheck dictionary before you use it:" 
 * Multiple suggestions
+* Add suggester (and not only spellcheck) ie. suggest element even if spelling is correct (currently only suggestions when user types something wrong/close to terms
 
 
 ### Highlighting
