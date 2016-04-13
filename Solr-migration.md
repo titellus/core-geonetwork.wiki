@@ -43,8 +43,11 @@
 
 ### Spellcheck
 
-http://localhost:8984/solr/catalog_srv_shard1_replica1/spell?q=bosin&spellcheck=true&spellcheck.collateParam.q.op=AND
+See https://cwiki.apache.org/confluence/display/solr/Spell+Checking
 
+eg. query http://localhost:8984/solr/catalog_srv_shard1_replica1/spell?q=bosin&spellcheck=true&spellcheck.collateParam.q.op=AND
+
+Config in solrconfig.xml.
 
 ```
 <response>
@@ -74,7 +77,9 @@ http://localhost:8984/solr/catalog_srv_shard1_replica1/spell?q=bosin&spellcheck=
 ```
 
 
-### Highlighting (https://cwiki.apache.org/confluence/display/solr/Standard+Highlighter)
+### Highlighting
+
+See https://cwiki.apache.org/confluence/display/solr/Standard+Highlighter
 
 eg. http://localhost:8984/solr/catalog_srv_shard1_replica1/select?q=map&rows=1&wt=json&indent=true&hl=true&hl.fl=resource*&hl.simple.pre=%3Cstrong%3E&hl.simple.post=%3C%2Fstrong%3E
 
