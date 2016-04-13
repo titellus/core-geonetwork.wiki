@@ -106,6 +106,10 @@ Note: Field MUST be tokenized. eg. does not work with String, should use text_ge
 * Deprecate SearchManager
 
 
+## WFS Indexing
+
+* geom indexing broken
+
 ## Selection 
 
 * Client side / Add q parameter to select the records matching a specific query. Not related to seesion last search anymore. See SelectionManager
