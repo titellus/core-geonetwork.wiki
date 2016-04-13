@@ -84,6 +84,9 @@ Config in solrconfig.xml.
 
 ![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWNm9FZGNUSzZrazg)
 
+* "Also don't forget to build the spellcheck dictionary before you use it:" 
+* Multiple suggestions
+
 
 ### Highlighting
 
@@ -105,6 +108,10 @@ document....
 ```
 
 Note: Field MUST be tokenized. eg. does not work with String, should use text_general type.
+
+
+![draft](https://drive.google.com/open?id=0BwyvNKYgG4ZWa1g5QW5LZUczaEE)
+
 
 
 ## Future improvements
