@@ -114,6 +114,7 @@ TODO
 ## Indexing
 
 * Server / Add method to increase popularity, rating (one field in the doc without reindexing the full doc) See Atomic updates https://cwiki.apache.org/confluence/display/solr/Updating+Parts+of+Documents
+ * rating query http://localhost:8080/geonetwork/srv/eng/md.rate?_content_type=json&uuid=78f93047-74f8-4419-ac3d-fc62e4b0477b&rating=5
 * Deprecate SearchManager
 
 
