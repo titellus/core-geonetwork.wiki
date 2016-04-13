@@ -137,6 +137,7 @@ Note: Field MUST be tokenized. eg. does not work with String, should use text_ge
 
 ## Cleaning
 
+* Merge cleaning PR in Solr branch ? https://github.com/geonetwork/core-geonetwork/pulls?utf8=%E2%9C%93&q=is%3Apr+is%3Aopen+cleaning to make Lucene removal easier.
 * Remove Lucene* (ie. deps, index, config)
 * Field constants - Move all Solr fields in one class in a module that all other modules can access https://github.com/geonetwork/core-geonetwork/blob/develop/core/src/main/java/org/fao/geonet/kernel/search/LuceneIndexField.java and https://github.com/geonetwork/core-geonetwork/blob/develop/core/src/main/java/org/fao/geonet/constants/Geonet.java#L624
 * Client / Drop all ```@json``` and drop this mode in favour of _content_type
