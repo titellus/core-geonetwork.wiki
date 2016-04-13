@@ -11,6 +11,10 @@
 * Selection 
 - [ ] Client side / Add q parameter to select the records matching a specific query. Not related to seesion last search anymore. See SelectionManager
 
+* Relation 
+- [ ] Editor / Update field name in relation panel
+
+
 * OAIPMH
 - [ ] Add Solr support in Lib. Needs query to tests.
 
