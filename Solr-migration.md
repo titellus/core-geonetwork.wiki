@@ -81,6 +81,9 @@ Config in solrconfig.xml.
 ```
 
 
+![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWNm9FZGNUSzZrazg)
+
+
 ### Highlighting
 
 See https://cwiki.apache.org/confluence/display/solr/Standard+Highlighter
