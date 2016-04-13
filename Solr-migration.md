@@ -3,7 +3,9 @@
 * Search 
 - [ ] Parameters / No default set. Client needs to define all (before, search defaults on isTemplate:n)
 - [ ] Server / Response / After search, some extra info must be added to the Document (eg. geonet:info/edit indicate if the document can be edited). See buildPrivilegesMetadataInfo in https://github.com/geonetwork/core-geonetwork/blob/develop/core/src/main/java/org/fao/geonet/kernel/search/LuceneSearcher.java#L367
-- [ ] Client / SolrRequManager should use /features or /records depending on the type of resources to query see https://github.com/titellus/core-geonetwork/blob/solr/solr/solr-bridge/src/main/java/org/fao/geonet/solr/SolrHTTPProxy.java#L88
+- [ ] Client / SolrRequestManager should use /features or /records depending on the type of resources to query see https://github.com/titellus/core-geonetwork/blob/solr/solr/solr-bridge/src/main/java/org/fao/geonet/solr/SolrHTTPProxy.java#L88
+- [ ] Client / Can not sort on multivalue field (eg. denominator)
+
 
 * Indexing
 - [ ] Server / Add method to increase popularity, rating (one field in the doc without reindexing the full doc)
