@@ -79,6 +79,15 @@ Note: Field MUST be tokenized. eg. does not work with String, should use text_ge
 ![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWa1g5QW5LZUczaEE)
 
 
+## Hierachical facets
+
+TODO
+
+
+## Grouping
+
+* Issue on group on multivalue field
+
 
 # Solr migration
 
