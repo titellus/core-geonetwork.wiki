@@ -85,7 +85,7 @@ Note: Field MUST be tokenized. eg. does not work with String, should use text_ge
 ## Solr proxy
 
 * Spell checker is available at URL http://localhost:8080/geonetwork/srv/api/0.1/search/records/spell?q=urban%20atlas%20%2Bitaly&wt=json&row=0 and could probably be combined with /search/records in solconfig.xml
-* Add a search on all type of resources (metadata and features): maybe we should have /search (to search on all) and /search/records to limit to metadata ? The /search should add a ```(+docType:metadata +_op(...)) -docType:metadata``` for privileges ?
+* Add a search on all type of resources (metadata and features): maybe we should have /search (to search on all) and /search/records to limit to metadata ? The /search should add a ```-(-docType:metadata AND (+docType:metadata +_op0:1))``` for privileges ?
 
 ## Search
 
