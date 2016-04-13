@@ -110,7 +110,7 @@ document....
 Note: Field MUST be tokenized. eg. does not work with String, should use text_general type.
 
 
-![draft](https://drive.google.com/open?id=0BwyvNKYgG4ZWa1g5QW5LZUczaEE)
+![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWa1g5QW5LZUczaEE)
 
 
 
