@@ -1,5 +1,8 @@
 # On going work:
 
+* Solr proxy
+- [ ] Add access to spell http://localhost:8984/solr/catalog_srv_shard1_replica1/spell?q=nord&spellcheck=true&spellcheck.collateParam.q.op=AND
+
 * Search 
 - [ ] Parameters / No default set. Client needs to define all (before, search defaults on isTemplate:n)
 - [ ] Server / Response / After search, some extra info must be added to the Document (eg. geonet:info/edit indicate if the document can be edited). See buildPrivilegesMetadataInfo in https://github.com/geonetwork/core-geonetwork/blob/develop/core/src/main/java/org/fao/geonet/kernel/search/LuceneSearcher.java#L367
