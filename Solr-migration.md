@@ -118,6 +118,10 @@ TODO
 * Deprecate SearchManager
 
 
+## Tests
+
+* How to setup/start Solr for running tests ?
+
 ## WFS Indexing
 
 * geom indexing broken
