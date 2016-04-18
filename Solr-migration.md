@@ -193,7 +193,7 @@ Issues:
 
 ## API Changes
 
-* GetPublicMetadataAsRdf : Move from URL params to Solr query
+* GetPublicMetadataAsRdf : Move from URL params to Solr query eg. /rdf.metadata.public.get?q=...
 
 
 ## Misc
