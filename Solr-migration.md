@@ -191,6 +191,11 @@ Issues:
 * Config / Review mapping to solr field
 
 
+## API Changes
+
+* GetPublicMetadataAsRdf : Move from URL params to Solr query
+
+
 ## Misc
 
 * DateTime
