@@ -86,7 +86,33 @@ TODO
 
 ## Grouping
 
-* Issue on group on multivalue field
+Features is related to one parent metadata record. Search can be combined on both metadata and features.
+
+http://localhost:8984/solr/catalog_srv/select?indent=on&q=+docType:feature&wt=json&group=true&group.field=parent&group.limit=4
+
+
+```
+grouped: {
+ parent: {
+  matches: 8624,
+  groups: [
+  {
+   groupValue: "89dee307e38c972b333b152d9bd19bb2e9bb0d4d",
+   doclist: {
+   numFound: 49,
+   start: 0,
+   docs: [
+   {
+     id: "states.1",
+     docType: "feature"
+```
+
+Issues: 
+* groupValue contains the UUID (how to get label ?)
+
+
+
+* Note: Issue on group on multivalue field
 
 
 # Solr migration
