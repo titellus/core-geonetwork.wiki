@@ -86,6 +86,8 @@ TODO
 
 ## Grouping
 
+* Grouping: 
+
 Features is related to one parent metadata record. Search can be combined on both metadata and features.
 
 http://localhost:8984/solr/catalog_srv/select?indent=on&q=+docType:feature&wt=json&group=true&group.field=parent&group.limit=4
@@ -109,38 +111,51 @@ grouped: {
 
 Issues: 
 * groupValue contains the UUID (how to get label ?)
+* Issue on group on multivalue field
+
+* Block join (https://cwiki.apache.org/confluence/display/solr/Other+Parsers)
+
+Get metadata with feature
+http://localhost:8984/solr/catalog_srv/select?indent=on&q={!join%20from=parent%20to=metadataIdentifier}+%2BdocType:feature&wt=json&fl=resourceTitle
+
+Get metadata with feature about "MEDECO"
+http://localhost:8984/solr/catalog_srv/select?indent=on&q={!join%20from=parent%20to=metadataIdentifier}+%2BdocType:feature+%2BMEDECO&wt=json&fl=resourceTitle
 
 
+Issues:
+* Does not return info about child docs.
 
-* Note: Issue on group on multivalue field
 
 
 # Solr migration
 
 ## Solr proxy
 
-* Spell checker is available at URL http://localhost:8080/geonetwork/srv/api/0.1/search/records/spell?q=urban%20atlas%20%2Bitaly&wt=json&row=0 and could probably be combined with /search/records in solconfig.xml
-* Add a search on all type of resources (metadata and features): maybe we should have /search (to search on all) and /search/records to limit to metadata ? The /search should add a ```-(-docType:metadata AND (+docType:metadata +_op0:1))``` for privileges ?
+* DONE / Spell checker is available at URL http://localhost:8080/geonetwork/srv/api/0.1/search/records/spell?q=urban%20atlas%20%2Bitaly&wt=json&row=0 and could probably be combined with /search/records in solconfig.xml
+* DONE / Add a search on all type of resources (metadata and features): maybe we should have /search (to search on all) and /search/records to limit to metadata ? The /search should add a ```-(-docType:metadata AND (+docType:metadata +_op0:1))``` for privileges ?
 * gzip between Solr and proxy
 
 
 ## Search
 
+* DONE / Server / Response / After search, some extra info must be added to the Document (eg. geonet:info/edit indicate if the document can be edited, selected). See buildPrivilegesMetadataInfo in https://github.com/geonetwork/core-geonetwork/blob/develop/core/src/main/java/org/fao/geonet/kernel/search/LuceneSearcher.java#L367
+* DONE / Client / SolrRequestManager should use /features or /records depending on the type of resources to query see https://github.com/titellus/core-geonetwork/blob/solr/solr/solr-bridge/src/main/java/org/fao/geonet/solr/SolrHTTPProxy.java#L88
+
  
 * Parameters / No default set. Client needs to define all (before, search defaults on isTemplate:n)
-* Server / Response / After search, some extra info must be added to the Document (eg. geonet:info/edit indicate if the document can be edited, selected). See buildPrivilegesMetadataInfo in https://github.com/geonetwork/core-geonetwork/blob/develop/core/src/main/java/org/fao/geonet/kernel/search/LuceneSearcher.java#L367
  * Deprecate SelectionManager.updateMDResult
 * Server / Response / Can we have complex JSON object in response instead of only flat structure ?
-* Client / SolrRequestManager should use /features or /records depending on the type of resources to query see https://github.com/titellus/core-geonetwork/blob/solr/solr/solr-bridge/src/main/java/org/fao/geonet/solr/SolrHTTPProxy.java#L88
-* Client / Can not sort on multivalue field (eg. denominator)
+* Client / Can not sort on multivalue field (eg. denominator): Create min and max field in index
 
 
 
 
 ## Indexing
 
-* Server / Add method to increase popularity, rating (one field in the doc without reindexing the full doc) See Atomic updates https://cwiki.apache.org/confluence/display/solr/Updating+Parts+of+Documents
- * rating query http://localhost:8080/geonetwork/srv/eng/md.rate?_content_type=json&uuid=78f93047-74f8-4419-ac3d-fc62e4b0477b&rating=5
+* DONE / Server / Add method to increase popularity, rating (one field in the doc without reindexing the full doc) See Atomic updates https://cwiki.apache.org/confluence/display/solr/Updating+Parts+of+Documents
+* DONE / rating query http://localhost:8080/geonetwork/srv/eng/md.rate?_content_type=json&uuid=78f93047-74f8-4419-ac3d-fc62e4b0477b&rating=5
+
+
 * Deprecate SearchManager
 
 
@@ -150,11 +165,11 @@ Issues:
 
 ## WFS Indexing
 
-* geom indexing broken
+* DONE / geom indexing broken
 
 ## Selection 
 
-* Client side / Add q parameter to select the records matching a specific query. Not related to seesion last search anymore. See SelectionManager
+* Client side / Add q parameter to select the records matching a specific query. Not related to session last search anymore. See SelectionManager
 
 ## Relation 
 
@@ -169,6 +184,7 @@ Issues:
 ### CSW
 
 * GetDomain / RangeValues is now unsupported (not that important)
+* GetRecords
 * Config / Review mapping to solr field
 
 
