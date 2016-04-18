@@ -142,7 +142,7 @@ Issues:
 * DONE / Client / SolrRequestManager should use /features or /records depending on the type of resources to query see https://github.com/titellus/core-geonetwork/blob/solr/solr/solr-bridge/src/main/java/org/fao/geonet/solr/SolrHTTPProxy.java#L88
 * DONE / What to do when Solr is down ? Client side alert. Error on startup if Solr down
 
-![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWRkxKbGY2Y3VuVTA)
+![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWWjliaVZnMUhzM0E)
 
  
 * Parameters / No default set. Client needs to define all (before, search defaults on isTemplate:n)
