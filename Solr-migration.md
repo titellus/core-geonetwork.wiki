@@ -126,6 +126,14 @@ Issues:
 * Does not return info about child docs.
 
 
+# Limitations
+
+
+## Spatial search
+
+Support Intersects, IsWithin, Contains. See https://github.com/apache/lucene-solr/blob/master/lucene/spatial-extras/src/java/org/apache/lucene/spatial/prefix/RecursivePrefixTreeStrategy.java#L179
+
+
 
 # Solr migration
 
