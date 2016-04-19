@@ -205,7 +205,10 @@ Support Intersects, IsWithin, Contains. See https://github.com/apache/lucene-sol
 * Log search / Removed: Analyze Solr log instead - all requests made using GET contains parameters.
 * Admin console / Dashboard : Removed - Use Solr facets instead.
 * Search / No support of geom by id geometry:region:kantone:15
-* CSW / Language is defined by URL only to return DC response (no language detection).
+* CSW
+ * Language is defined by URL only to return DC response (no language detection).
+ * GetRecords / Result_with_summary custom extension is removed
+ * GetDomain / no support for range
 
 ## Misc
 
