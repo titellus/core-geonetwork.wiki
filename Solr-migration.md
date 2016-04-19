@@ -194,13 +194,13 @@ Issues:
 ## API Changes
 
 * GetPublicMetadataAsRdf : Move from URL params to Solr query eg. /rdf.metadata.public.get?q=...
-
+* Log search / Removed: Analyze Solr log instead - all requests made using GET contains parameters.
+* Admin console / Dashboard : Removed - Use Solr facets instead.
 
 ## Misc
 
 * DateTime
  * Index / Add timezone. Value in index is in UTC. https://github.com/geonetwork/core-geonetwork/blob/develop/domain/src/main/java/org/fao/geonet/domain/ISODate.java
-* Log search / Keep or drop ? Maybe analyze Solr log instead - all requests made using GET contains parameters.
 * Multilingual indexing
 
 
