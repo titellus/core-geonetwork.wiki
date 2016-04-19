@@ -204,6 +204,8 @@ Support Intersects, IsWithin, Contains. See https://github.com/apache/lucene-sol
 * GetPublicMetadataAsRdf : Move from URL params to Solr query eg. /rdf.metadata.public.get?q=...
 * Log search / Removed: Analyze Solr log instead - all requests made using GET contains parameters.
 * Admin console / Dashboard : Removed - Use Solr facets instead.
+* Search / No support of geom by id geometry:region:kantone:15
+
 
 ## Misc
 
