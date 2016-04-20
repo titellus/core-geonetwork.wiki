@@ -154,7 +154,7 @@ Support Intersects, IsWithin, Contains. See https://github.com/apache/lucene-sol
 
 ![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWWjliaVZnMUhzM0E)
 
- 
+* RSS/CSV search
 * Parameters / No default set. Client needs to define all (before, search defaults on isTemplate:n)
  * Deprecate SelectionManager.updateMDResult
 * Server / Response / Can we have complex JSON object in response instead of only flat structure ?
