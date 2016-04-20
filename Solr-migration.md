@@ -191,6 +191,11 @@ Support Intersects, IsWithin, Contains. See https://github.com/apache/lucene-sol
 
 ## Search services
 
+
+### ATOM
+
+TODO
+
 ### OAIPMH
 * Add Solr support in Lib. Needs query to tests.
 
