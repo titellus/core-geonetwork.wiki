@@ -11,7 +11,7 @@ Since [quite some times](https://trac.osgeo.org/geonetwork/wiki/Bolsena2010), Ge
 
 Moving from Lucene to Solr introduce a major change in the application. Solr is running aside GeoNetwork. A proxy is implemented in GeoNetwork to do search and enrich query and response based on user privileges.
 
-A first codesprint was made in April 2016 with [titellus](http://titellus.net) (Francois Prunayre) and [camptocamp](http://camptocamp.com) ()
+based on the feature indexing, a first codesprint was made in April 2016 with [titellus](http://titellus.net) (Francois Prunayre) and [camptocamp](http://camptocamp.com) (Patrick Valsecchi, Antoine Abt, Florent Gravin).
 
 
 # Preview some benefits
