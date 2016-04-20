@@ -1,35 +1,80 @@
 
-Since [quite some times](https://trac.osgeo.org/geonetwork/wiki/Bolsena2010), GeoNetwork community has been discussing the move from Lucene to Solr in order to improve user search experience. Main motivation for that move was:
+Since [quite some times](https://trac.osgeo.org/geonetwork/wiki/Bolsena2010), GeoNetwork community has been discussing the move from Lucene to Solr in order to improve user search experience. Main motivations for that move was:
 
 * Improve suggestions (eg. spell check, suggest only on user records)
-* Facets on any fields
+* Facets on any fields and cross fields facet hierarchy
 * Scoring, boosting results
 * Highlights in response
 * Join query
-* Lucene memory issues on some setup (require restart)
-* Multilingual search complexity
+* Improve Lucene memory issues on some setup (require restart)
+* Reduce Lucene multilingual/search complexity
 
 Moving from Lucene to Solr introduce a major change in the application. Solr is running aside GeoNetwork. A proxy is implemented in GeoNetwork to do search and enrich query and response based on user privileges.
 
-based on the feature indexing, a first codesprint was made in April 2016 with [titellus](http://titellus.net) (Francois Prunayre) and [camptocamp](http://camptocamp.com) (Patrick Valsecchi, Antoine Abt, Florent Gravin).
+Based on the [WFS data indexing](https://github.com/geonetwork/core-geonetwork/wiki/WFS-Filters-based-on-WFS-indexing-with-SOLR) funded by [Ifremer](http://sextant.ifremer.fr), a first codesprint was made in April 2016 with [titellus](http://titellus.net) (Francois Prunayre) and [camptocamp](http://camptocamp.com) (Patrick Valsecchi, Antoine Abt, Florent Gravin) to replace Lucene by [Solr](http://lucene.apache.org/solr/).
+
+This document sum-up what has been done so far and illustrate features that could be beneficial for GeoNetwork.
+
+# Codesprint main target
+
+* Analyze how to move to Solr
+* Investigate Solr features and illustrate the benefits
+* Start migration focusing on main search service and CSW
+* Illustrate with a simple search interface providing the capability to search on metadata and datasets
 
 
-# Preview some benefits
+# Technical overview
+
+* Solr 6
+* Java 8 required
+* GeoNetwork
+ * Angular app use a simple HTTP Interceptor to allows basic search (the interceptor mimic q service query/response translation from/to Solr format)
+ * New experimental Angular UI for search (on features and metadata)
+ * Removed Lucene 4.9 dependency
+ * Integrate cleaning PR ie. Remove ExtJS UI, Old XSL services, Z39.50 server 
+
+
+# Preview of improvements
+
+First experiments:
+
+* Geographic features https://www.youtube.com/watch?v=VFiQEi0U-yc (indexing, attribute table view, facetting, heatmaps)
+* (Meta)data search https://www.youtube.com/watch?v=3FyugQMxaiE
+
 
 ## Fine tuned queries
 
+[Query syntax](https://cwiki.apache.org/confluence/display/solr/The+Standard+Query+Parser) could be used to make more flexible searches:
 
 ![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWNDhuSS04YlVYN2s)
 
 
-## Spellcheck
+Search and index analysis chain is also better configured and will avoid search errors like when [searching on full title](https://github.com/geonetwork/core-geonetwork/issues/1003).
 
-See https://cwiki.apache.org/confluence/display/solr/Spell+Checking
+## Spellcheck & suggestion
 
-eg. query http://localhost:8984/solr/catalog_srv_shard1_replica1/spell?q=bosin&spellcheck=true&spellcheck.collateParam.q.op=AND
+[Spell checking module](https://cwiki.apache.org/confluence/display/solr/Spell+Checking) allows to suggest related search to end users in case of typo. [Suggestion module](https://cwiki.apache.org/confluence/display/solr/Suggester) can be used to provide suggestions based on field in the index.
 
-Config in solrconfig.xml.
+![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWNm9FZGNUSzZrazg)
 
+Spell check also works on phrase
+
+![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWTWpvV1NncUNCRUU)
+
+
+Suggestion is based on a search and could not provide terms that are not matching results as current implemtation does (see https://github.com/geonetwork/core-geonetwork/issues/1466, https://github.com/geonetwork/core-geonetwork/issues/634, https://github.com/geonetwork/core-geonetwork/issues/1003.
+
+
+### Configuration
+
+Sample query [http://localhost:8984/solr/catalog_srv_shard1_replica1/spell?q=bosin&spellcheck=true&spellcheck.collateParam.q.op=AND](http://localhost:8984/solr/catalog_srv_shard1_replica1/spell?q=bosin&spellcheck=true&spellcheck.collateParam.q.op=AND)
+
+Spellcheck and suggestion configuration is made in:
+* solrconfig.xml: define module configuration
+* schema: define which fields use to build the dictionary (currently, title, tags, abstract)
+
+
+Response contains a dedicated ```spellcheck``` and ```suggestion``` section:
 ```
 <response>
 <result name="response" numFound="0" start="0"/>
@@ -57,27 +102,24 @@ Config in solrconfig.xml.
   <str name="bosin">basins</str>
 ```
 
+### More work required
 
-![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWNm9FZGNUSzZrazg)
-
-Spell check also works on phrase
-
-![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWTWpvV1NncUNCRUU)
-
-* "Also don't forget to build the spellcheck dictionary before you use it:" 
-http://localhost:8984/solr/catalog_srv_shard1_replica1/select?&suggest=true&suggest.dictionary=mainSuggester&suggest.buildAll=true
-
-* Multiple suggestions
-* Add suggester (and not only spellcheck) ie. suggest element even if spelling is correct (currently only suggestions when user types something wrong/close to terms
+* Configure the dictionary updates (on commit ?)
+* Add from the admin the capability to rebuild the dictionary
+ * "Also don't forget to build the spellcheck dictionary before you use it:"
+ * URL to trigger dictionnary update http://localhost:8984/solr/catalog_srv_shard1_replica1/select?&suggest=true&suggest.dictionary=mainSuggester&suggest.buildAll=true
 
 
 ## Highlighting
 
-See https://cwiki.apache.org/confluence/display/solr/Standard+Highlighter
+The [Highlighter module](https://cwiki.apache.org/confluence/display/solr/Standard+Highlighter) provides the capability to highlight matching words in results eg. in abstract.
 
-eg. http://localhost:8984/solr/catalog_srv_shard1_replica1/select?q=map&rows=1&wt=json&indent=true&hl=true&hl.fl=resource*&hl.simple.pre=%3Cstrong%3E&hl.simple.post=%3C%2Fstrong%3E
 
-Response contains:
+![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWa1g5QW5LZUczaEE)
+
+
+* Sample query: http://localhost:8984/solr/catalog_srv_shard1_replica1/select?q=map&rows=1&wt=json&indent=true&hl=true&hl.fl=resource*&hl.simple.pre=%3Cstrong%3E&hl.simple.post=%3C%2Fstrong%3E
+* Sample response:
 ```
 document....
 },
@@ -93,23 +135,36 @@ document....
 Note: Field MUST be tokenized. eg. does not work with String, should use text_general type.
 
 
-![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWa1g5QW5LZUczaEE)
-
-
 ## Hierachical facets
 
-See http://yonik.com/json-facet-api/
+Instead of using the server config-summary.xml which defines a predefined list of facets, Solr allows to create facet on any fields. The client could easily request any facets required. For example, the WFS feature data filter computes automatically facets on all feature attributes. It computes statistics on field for numeric and date type fields and compute facet configuration on-the-fly:
+
+![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWRjJUeUZXeHBUemc)
+
+
+GeoNetwork facet only support term facet returning a list of values with a count of records. More advanced [facetting could be done with Solr](https://cwiki.apache.org/confluence/display/solr/Faceting):
+* range
+* interval
+* heatmap (for geometry)
+* pivot
+
+Pivot can also be quite flexible using the new [Solr facet API](http://yonik.com/json-facet-api/) allowing multilevel facets. User could for example request:
+* a first level facet on resource type (eg. feature/dataset/service)
+* a second level facet on point of contact
+* a third level on conformity
+* ... and get statistics on each pivot
 
 eg. http://localhost:8984/solr/catalog_srv_shard1_replica1/select?indent=on&q=*:*&wt=json&rows=0&facet=true&json.facet={test:{terms:resourceType}}
 
 
 eg. http://localhost:8984/solr/catalog_srv_shard1_replica1/select?indent=on&q=*:*&wt=json&rows=0&facet=true&json.facet={level1:{type:terms,field:resourceType,missing:true,facet:{tag:{type:terms,field:tag}}}}
 
-## Grouping
 
-* Grouping: 
+Facet API also provide the capability to request more facet, filter facet in case of many facets are available
 
-Features is related to one parent metadata record. Search can be combined on both metadata and features.
+## Grouping/Collapsing
+
+This features is related to one parent metadata record. Search can be combined on both metadata and features.
 
 http://localhost:8984/solr/catalog_srv/select?indent=on&q=+docType:feature&wt=json&group=true&group.field=parent&group.limit=4
 
