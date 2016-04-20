@@ -241,97 +241,105 @@ TODO: Add some more details.
 
 # Preview of limitations
 
+* TODO
 
 
 
-# Solr migration
-
-## Solr proxy
-
-* DONE / Spell checker is available at URL http://localhost:8080/geonetwork/srv/api/0.1/search/records/spell?q=urban%20atlas%20%2Bitaly&wt=json&row=0 and could probably be combined with /search/records in solconfig.xml
-* DONE / Add a search on all type of resources (metadata and features): maybe we should have /search (to search on all) and /search/records to limit to metadata ? The /search should add a ```-(-docType:metadata AND (+docType:metadata +_op0:1))``` for privileges ?
-* gzip between Solr and proxy
-
+# Solr migration work
 
 ## Search
 
-* DONE / Server / Response / After search, some extra info must be added to the Document (eg. geonet:info/edit indicate if the document can be edited, selected). See buildPrivilegesMetadataInfo in https://github.com/geonetwork/core-geonetwork/blob/develop/core/src/main/java/org/fao/geonet/kernel/search/LuceneSearcher.java#L367
-* DONE / Client / SolrRequestManager should use /features or /records depending on the type of resources to query see https://github.com/titellus/core-geonetwork/blob/solr/solr/solr-bridge/src/main/java/org/fao/geonet/solr/SolrHTTPProxy.java#L88
-* DONE / What to do when Solr is down ? Client side alert. Error on startup if Solr down
+All communications made with Solr is handled by a proxy. The proxy takes care of:
+* Query / Add user privileges to search filters
+* Response / Add extra information on metadata document eg. can edit, is selected (formerly geonet:info)
+* Provide access to search, spellcheck, suggestion, facet.
+* Provide access to search for any type of document ie. metadata or data. The client should filter what to query.
+
+Search response format is JSON.
+
+Solr is not required to start the application but a warning is displayed in case of error contacting the search engine.
 
 ![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWWjliaVZnMUhzM0E)
 
-* RSS/CSV search
-* Parameters / No default set. Client needs to define all (before, search defaults on isTemplate:n)
- * Deprecate SelectionManager.updateMDResult
+A health check tests if Solr is up & running and report status in the admin console.
+
+Major changes:
+
+* Search / Parameters / No default set. Client needs to define all (before, search defaults on isTemplate:n)
+* Selection / Add q parameter to select the records matching a specific query. Not related to session last search anymore. See SelectionManager
+
+More work required
+
+* Multilingual search / Move from one index per language to field in each language in same index
+* OAI-PMH
+* Atom service
+* RSS search
+* CSV search
 * Server / Response / Can we have complex JSON object in response instead of only flat structure ?
 * Client / Can not sort on multivalue field (eg. denominator): Create min and max field in index
 
 
+### CSW
+
+* GetDomain / Basic support / RangeValues is not supported
+* GetRecords
+* Config / Review mapping to solr field
+
+More work required
+
+* Virtual CSW / Needs testing
+* Testing
 
 
 ## Indexing
 
-* DONE / Server / Add method to increase popularity, rating (one field in the doc without reindexing the full doc) See Atomic updates https://cwiki.apache.org/confluence/display/solr/Updating+Parts+of+Documents
-* DONE / rating query http://localhost:8080/geonetwork/srv/eng/md.rate?_content_type=json&uuid=78f93047-74f8-4419-ac3d-fc62e4b0477b&rating=5
+Indexing is still made in 2 steps:
+* XSL transformation to extract information from metadata record
+* Add information from the database.
+
+BTW, [atomic update](https://cwiki.apache.org/confluence/display/solr/Updating+Parts+of+Documents) have been implemented in order to update popularity and rating without reindexing the full document for better performance.
 
 
-* Deprecate SearchManager
+## Integration tests
 
-
-## Tests
+More work required:
 
 * How to setup/start Solr for running tests ?
 
-## WFS Indexing
-
-* DONE / geom indexing broken
-
-## Selection 
-
-* Client side / Add q parameter to select the records matching a specific query. Not related to session last search anymore. See SelectionManager
 
 ## Relation 
 
 * Editor / Update field name in relation panel
 
 
-## Search services
+## Multinode support
 
+Not taken into account during the codesprint. It sounds relevant to have one Solr collection per node and provide one searcher per node. The way bean are accessed could probably be improved in order to better use Spring bean scope.
 
-### ATOM
-
-TODO
-
-### OAIPMH
-* Add Solr support in Lib. Needs query to tests.
-
-### CSW
-
-* GetDomain / RangeValues is now unsupported (not that important)
-* DONE / GetRecords
-* Virtual CSW
-* Config / Review mapping to solr field
 
 
 ## API Changes
 
 * GetPublicMetadataAsRdf : Move from URL params to Solr query eg. /rdf.metadata.public.get?q=...
-* Log search / Removed: Analyze Solr log instead - all requests made using GET contains parameters.
-* Admin console / Dashboard : Removed - Use Solr facets instead.
-* Search / No support of geom by id geometry:region:kantone:15
+* Log search
+ * Removed: Analyze Solr log instead - all requests made using GET contains parameters.
+ * Requests and Params tables removed.
+* Admin console / Dashboard : Removed - Use Solr facets instead and build new dashboard from that.
+* Search
+ * No support of geom by id geometry:region:kantone:15
 * CSW
  * Language is defined by URL only to return DC response (no language detection).
  * GetRecords / Result_with_summary custom extension is removed
  * GetDomain / no support for range
 
+
 ## Misc
 
-* DateTime
- * Index / Add timezone. Value in index is in UTC. https://github.com/geonetwork/core-geonetwork/blob/develop/domain/src/main/java/org/fao/geonet/domain/ISODate.java
-* Multilingual indexing
-* Multinode mode
+More work required:
 
+* Homogenous date time for records in db/index/xml
+ * Index / Add timezone. Value in index is in UTC. https://github.com/geonetwork/core-geonetwork/blob/develop/domain/src/main/java/org/fao/geonet/domain/ISODate.java
+* Client side: move away from Wro4j to Brunch ?
 
 ## Cleaning
 
@@ -341,6 +349,3 @@ TODO
 * Client / Drop all ```@json``` and drop this mode in favour of _content_type
 
 
-## Future improvements
-
-* Client side: move away from Wro4j to Brunch ?
