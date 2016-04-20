@@ -83,7 +83,11 @@ Note: Field MUST be tokenized. eg. does not work with String, should use text_ge
 
 ## Hierachical facets
 
-TODO
+See http://yonik.com/json-facet-api/
+
+eg. http://localhost:8984/solr/catalog_srv_shard1_replica1/select?indent=on&q=*:*&wt=json&rows=0&facet=true&json.facet={test:{terms:resourceType}}
+
+
 
 
 ## Grouping
