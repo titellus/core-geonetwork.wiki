@@ -197,7 +197,8 @@ Support Intersects, IsWithin, Contains. See https://github.com/apache/lucene-sol
 ### CSW
 
 * GetDomain / RangeValues is now unsupported (not that important)
-* GetRecords
+* DONE / GetRecords
+* Virtual CSW
 * Config / Review mapping to solr field
 
 
