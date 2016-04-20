@@ -25,13 +25,20 @@ This codesprint focus on starting the move to Solr in order to identify main iss
 
 # Technical overview
 
+
+New dependency:
+
 * Solr 6
 * Java 8 required
-* GeoNetwork
- * Angular app use a simple HTTP Interceptor to allows basic search (the interceptor mimic q service query/response translation from/to Solr format)
- * New experimental Angular UI for search (on features and metadata)
- * Removed Lucene 4.9 dependency
- * Integrate cleaning PR ie. Remove ExtJS UI, Old XSL services, Z39.50 server 
+* Removed Lucene 4.9 dependency
+
+GeoNetwork major changes:
+
+* Angular app use a simple HTTP Interceptor to allows basic search (the interceptor mimic q service query/response translation from/to Solr format)
+* New experimental Angular UI for search (on features and metadata)
+* Integrate cleaning PR ie. Remove ExtJS UI, Old XSL services, Z39.50 server 
+
+Source code: https://github.com/titellus/core-geonetwork/tree/solr
 
 
 # Preview of improvements
@@ -149,6 +156,9 @@ GeoNetwork facet only support term facet returning a list of values with a count
 * interval
 * heatmap (for geometry)
 * pivot
+
+![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWTFlLZWtiQ0h5bzA)
+
 
 Pivot can also be quite flexible using the new [Solr facet API](http://yonik.com/json-facet-api/) allowing multilevel facets. User could for example request:
 * a first level facet on resource type (eg. feature/dataset/service)
