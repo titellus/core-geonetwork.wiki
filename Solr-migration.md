@@ -1,4 +1,19 @@
 
+Since [quite some times](https://trac.osgeo.org/geonetwork/wiki/Bolsena2010), GeoNetwork community has been discussing the move from Lucene to Solr in order to improve user search experience. Main motivation for that move was:
+
+* Improve suggestions (eg. spell check, suggest only on user records)
+* Facets on any fields
+* Scoring, boosting results
+* Highlights in response
+* Join query
+* Lucene memory issues on some setup (require restart)
+* Multilingual search complexity
+
+Moving from Lucene to Solr introduce a major change in the application. Solr is running aside GeoNetwork. A proxy is implemented in GeoNetwork to do search and enrich query and response based on user privileges.
+
+A first codesprint was made in April 2016 with [titellus](http://titellus.net) (Francois Prunayre) and [camptocamp](http://camptocamp.com) ()
+
+
 # Preview some benefits
 
 ## Fine tuned queries
