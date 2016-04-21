@@ -323,6 +323,7 @@ Not taken into account during the codesprint. It sounds relevant to have one Sol
 * GetPublicMetadataAsRdf : Move from URL params to Solr query eg. /rdf.metadata.public.get?q=...
 * Log search
  * Removed: Analyze Solr log instead - all requests made using GET contains parameters.
+ * Quid: Search Solr
  * Requests and Params tables removed.
 * Admin console / Dashboard : Removed - Use Solr facets instead and build new dashboard from that.
 * Search
