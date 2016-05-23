@@ -49,10 +49,14 @@ First experiments:
 * (Meta)data search https://www.youtube.com/watch?v=3FyugQMxaiE
 
 
+## Fine tuned queries
 
-## Similar document search
+[Query syntax](https://cwiki.apache.org/confluence/display/solr/The+Standard+Query+Parser) could be used to make more flexible searches:
 
-TODO: More like this feature (https://cwiki.apache.org/confluence/display/solr/MoreLikeThis)
+![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWNDhuSS04YlVYN2s)
+
+
+Search and index analysis chain is also better configured and will avoid search errors like when [searching on full title](https://github.com/geonetwork/core-geonetwork/issues/1003).
 
 ## Spellcheck & suggestion
 
@@ -115,16 +119,6 @@ Response contains a dedicated ```spellcheck``` and ```suggestion``` section:
  * URL to trigger dictionnary update http://localhost:8984/solr/catalog_srv_shard1_replica1/select?&suggest=true&suggest.dictionary=mainSuggester&suggest.buildAll=true
 
 
-## Fine tuned queries
-
-[Query syntax](https://cwiki.apache.org/confluence/display/solr/The+Standard+Query+Parser) could be used to make more flexible searches:
-
-![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWNDhuSS04YlVYN2s)
-
-
-Search and index analysis chain is also better configured and will avoid search errors like when [searching on full title](https://github.com/geonetwork/core-geonetwork/issues/1003).
-
-
 ## Highlighting
 
 The [Highlighter module](https://cwiki.apache.org/confluence/display/solr/Standard+Highlighter) provides the capability to highlight matching words in results eg. in abstract.
@@ -180,6 +174,9 @@ eg. http://localhost:8984/solr/catalog_srv_shard1_replica1/select?indent=on&q=*:
 
 Facet API also provide the capability to request more facet values, paging in facets, ...
 
+## Indexing related documents and data
+
+When data is available using WFS (see https://github.com/geonetwork/core-geonetwork/wiki/WFS-Filters-based-on-WFS-indexing-with-SOLR). This work needs to be extended to also index other types of document (eg. PDF).
 
 
 ## Grouping/Collapsing
