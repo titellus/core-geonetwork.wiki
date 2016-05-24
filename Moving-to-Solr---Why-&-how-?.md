@@ -1,30 +1,32 @@
 
-Since [quite some times](https://trac.osgeo.org/geonetwork/wiki/Bolsena2010), GeoNetwork community has been discussing the move from Lucene to Solr in order to improve user search experience. Main motivations for that move was:
+Since [2010](https://trac.osgeo.org/geonetwork/wiki/Bolsena2010), GeoNetwork community has been discussing the move from Lucene to [Solr](http://lucene.apache.org/solr/) in order to improve user search experience. Main motivations for that move was:
 
 * Improve suggestions (eg. spell check, suggest only on user records)
 * Facets on any fields and cross fields facet hierarchy
 * Scoring, boosting results
+* Similar documents
 * Highlights in response
 * Join query
 * Improve Lucene memory issues on some setup (require restart)
 * Reduce Lucene multilingual/search complexity
 
-Moving from Lucene to Solr introduce a major change in the application. Solr is running aside GeoNetwork. A proxy is implemented in GeoNetwork to do search and enrich query and response based on user privileges.
+Moving from Lucene to Solr introduce a major change in the application. Solr is running aside GeoNetwork. A proxy is implemented in GeoNetwork to do search and enrich queries and responses based on user privileges.
 
-Based on the [WFS data indexing](https://github.com/geonetwork/core-geonetwork/wiki/WFS-Filters-based-on-WFS-indexing-with-SOLR) funded by [Ifremer](http://sextant.ifremer.fr), a first codesprint was made in April 2016 with [titellus](http://titellus.net) (Francois Prunayre) and [camptocamp](http://camptocamp.com) (Patrick Valsecchi, Antoine Abt, Florent Gravin) to replace Lucene by [Solr](http://lucene.apache.org/solr/).
+Based on the [WFS data indexing](https://github.com/geonetwork/core-geonetwork/wiki/WFS-Filters-based-on-WFS-indexing-with-SOLR) funded by [Ifremer](http://sextant.ifremer.fr), a first codesprint was made in April/May 2016 with [titellus](http://titellus.net) (Francois Prunayre) and [camptocamp](http://camptocamp.com) (Patrick Valsecchi, Antoine Abt, Florent Gravin) to replace Lucene by [Solr](http://lucene.apache.org/solr/).
 
 This codesprint focus on starting the move to Solr in order to identify main issues & risks / main benefits and draw a roadmap in order to then look for funding. This document sum-up what has been done so far and illustrate features that could be relevant for GeoNetwork.
 
-![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWRFB1WnpXcE14RjQ)
 
 
-
-# Codesprint main target
+# Codesprint main targets
 
 * Analyze how to move to Solr
 * Investigate Solr features and illustrate the benefits
-* Start migration focusing on main search service and CSW; identify features to deprecate
+* Start migration & refactoring focusing on main search service and CSW; identify features to deprecate
 * Illustrate with a simple search interface providing the capability to search on metadata and datasets
+
+
+![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWRFB1WnpXcE14RjQ)
 
 
 # Technical overview
@@ -34,15 +36,17 @@ New dependency:
 
 * Solr 6
 * Java 8 required
-* Removed Lucene 4.9 dependency
+
+Removed dependency:
+
+* Lucene 4.9 dependency
 
 GeoNetwork major changes:
 
-* Angular app use a simple HTTP Interceptor to allows basic search (the interceptor mimic q service query/response translation from/to Solr format)
+* Angular app use a simple HTTP Interceptor to allows basic search (the interceptor mimic q service query/response translation from/to Solr format). This is used to enable basic functionalities in current UI.
 * New experimental Angular UI for search (on features and metadata)
 * Integrate cleaning PR ie. Remove ExtJS UI, Old XSL services, Z39.50 server 
 
-Source code: https://github.com/titellus/core-geonetwork/tree/solr
 
 
 # Preview of improvements
@@ -54,26 +58,33 @@ First experiments:
 
 
 
-## Spellcheck & suggestion
+## Spellchecks & suggestions
 
 [Spell checking module](https://cwiki.apache.org/confluence/display/solr/Spell+Checking) allows to suggest related search to end users in case of typo. [Suggestion module](https://cwiki.apache.org/confluence/display/solr/Suggester) can be used to provide suggestions based on field in the index.
 
-![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWNm9FZGNUSzZrazg)
-
-Spell check also works on phrase
-
-![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWTWpvV1NncUNCRUU)
-
-
-Suggestion is based on a search and could not provide terms that are not matching results as current implementation does (see https://github.com/geonetwork/core-geonetwork/issues/1466, https://github.com/geonetwork/core-geonetwork/issues/634, https://github.com/geonetwork/core-geonetwork/issues/1003.
-
-![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWb2p3VFZxSWNzOVE)
+Example of suggestions and similar words:
 
 ![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWM04zR0IzMHhPMnM)
 
 
+![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWb2p3VFZxSWNzOVE)
 
-### Configuration
+
+Examples on typos:
+
+![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWNm9FZGNUSzZrazg)
+
+
+Spell check also works on phrases:
+
+![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWTWpvV1NncUNCRUU)
+
+
+
+Current suggestion in GeoNetwork is based on a search and could not provide terms that are not matching results as current implementation does (see https://github.com/geonetwork/core-geonetwork/issues/1466, https://github.com/geonetwork/core-geonetwork/issues/634, https://github.com/geonetwork/core-geonetwork/issues/1003.
+
+
+#### Solr configuration
 
 Sample query [http://localhost:8984/solr/catalog_srv_shard1_replica1/spell?q=bosin&spellcheck=true&spellcheck.collateParam.q.op=AND](http://localhost:8984/solr/catalog_srv_shard1_replica1/spell?q=bosin&spellcheck=true&spellcheck.collateParam.q.op=AND)
 
@@ -110,7 +121,7 @@ Response contains a dedicated ```spellcheck``` and ```suggestion``` section:
   <str name="bosin">basins</str>
 ```
 
-### More work required
+#### More work required
 
 * Configure the dictionary updates (on commit ?)
 * Add from the admin the capability to rebuild the dictionary
@@ -120,12 +131,18 @@ Response contains a dedicated ```spellcheck``` and ```suggestion``` section:
 
 ## Find similar document 
 
-Using "MoreLikeThis" component, easily provide similar document to the one you're currently looking at (eg. other versions of the same dataset). See https://cwiki.apache.org/confluence/display/solr/MoreLikeThis
+Using "MoreLikeThis" component, easily provide **similar document to the one you're currently looking at** (eg. other versions of the same dataset). See https://cwiki.apache.org/confluence/display/solr/MoreLikeThis
+
+eg. search for ortho imagery, when you retrieve an image for 2015, you also have similar images in 2009, 2012. More like this response is structured that way
+
+
+![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWWDFKdktqa2g3Q28)
+
 
 
 ## Boosting
 
-Search can know boost on specific fields (eg. give more score for match in the title) using Solr search API.
+Search can know boost on specific fields during search or indexing (eg. give more score for match in the title) using Solr search API.
 
 
 
@@ -134,7 +151,7 @@ Search can know boost on specific fields (eg. give more score for match in the t
 
 Solr support synonyms configuration based on simple text file or more advanced synonym map (configurable using API). Synonyms are heavily used in the INSPIRE dashboard project (eg. INSPIRE themes & annex https://github.com/INSPIRE-MIF/daobs/blob/daobs-1.0.x/solr/solr-config/src/main/solr-cores/data/conf/_schema_analysis_synonyms_inspireannex.json, contact and territory in France https://github.com/fxprunayre/daobs/blob/geocataloguefr/solr/solr-config/src/main/solr-cores/data/conf/_schema_analysis_synonyms_geocat_producer_territory.json).
 
-Once configured, synonyms can be used in search/facets/stats components.
+Once configured, **synonyms can be used in search/facets/stats components**.
 
 It extends the use of thesaurus in GeoNetwork currently only broader/narrower relation in thesaurus is used for hierarchycal facets (https://github.com/geonetwork/core-geonetwork/wiki/201411HierarchicalFacetSupport).
 
@@ -177,7 +194,7 @@ Note: Field MUST be tokenized. eg. does not work with String, should use text_ge
 
 ## Facetting
 
-Instead of using the server config-summary.xml which defines a predefined list of facets, Solr allows to create facet on any fields. The client could easily request any facets required. For example, the WFS feature data filter computes automatically facets on all feature attributes. It computes statistics on field for numeric and date type fields and compute facet configuration on-the-fly:
+Instead of using the server config-summary.xml which defines a predefined list of facets, Solr **allows to create facet on any fields**. The client could easily request any facets required. For example, the WFS feature data filter computes automatically facets on all feature attributes. It computes statistics on field for numeric and date type fields and compute facet configuration on-the-fly:
 
 ![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWRjJUeUZXeHBUemc)
 
@@ -207,7 +224,7 @@ Facet API also provide the capability to request more facet values, paging in fa
 
 ## Indexing related documents and data
 
-When data is available using WFS (see https://github.com/geonetwork/core-geonetwork/wiki/WFS-Filters-based-on-WFS-indexing-with-SOLR). This work needs to be extended to also index other types of document (eg. PDF).
+When data is available using WFS (see https://github.com/geonetwork/core-geonetwork/wiki/WFS-Filters-based-on-WFS-indexing-with-SOLR). This work needs to be extended to also index other types of document (eg. PDF). Parser like Apache Tika can be used for this task.
 
 
 ## Grouping/Collapsing
