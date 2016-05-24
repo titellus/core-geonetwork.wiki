@@ -289,7 +289,7 @@ Response contains a dedicated ```spellcheck``` and ```suggestion``` section:
  * "Also don't forget to build the spellcheck dictionary before you use it:"
  * URL to trigger dictionnary update http://localhost:8984/solr/catalog_srv_shard1_replica1/select?&suggest=true&suggest.dictionary=mainSuggester&suggest.buildAll=true
 
-# Client search application
+## Client search application
 
 The simple search application focused on drafting Angular components to easily create interface on top of Solr Search. In that work, we tried to overcome issues made in the first Angular components (eg. difficulties to have more than one search in the same app) and we started the design of components for search (eg. requestHandler, facets, results, paging, ...).
 
@@ -297,15 +297,15 @@ TODO: Add some more details.
 
 
 
-# Preview of limitations
+## Preview of limitations
 
 * TODO
 
 
 
-# Solr migration work
+## Solr migration work
 
-## Search
+### Search
 
 All communications made with Solr is handled by a proxy. The proxy takes care of:
 * Query / Add user privileges to search filters
@@ -349,7 +349,7 @@ More work required
 * Testing
 
 
-## Indexing
+### Indexing
 
 Indexing is still made in 2 steps:
 * XSL transformation to extract information from metadata record
@@ -358,19 +358,19 @@ Indexing is still made in 2 steps:
 BTW, [atomic update](https://cwiki.apache.org/confluence/display/solr/Updating+Parts+of+Documents) have been implemented in order to update popularity and rating without reindexing the full document for better performance.
 
 
-## Integration tests
+### Integration tests
 
 More work required:
 
 * How to setup/start Solr for running tests ?
 
 
-## Relation 
+### Relation 
 
 * Editor / Update field name in relation panel
 
 
-## Multinode support
+### Multinode support
 
 Not taken into account during the codesprint. It sounds relevant to have one Solr collection per node and provide one searcher per node. The way bean are accessed could probably be improved in order to better use Spring bean scope.
 
