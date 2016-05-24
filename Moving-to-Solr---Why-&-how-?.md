@@ -84,50 +84,6 @@ Spell check also works on phrases:
 Current suggestion in GeoNetwork is based on a search and could not provide terms that are not matching results as current implementation does (see https://github.com/geonetwork/core-geonetwork/issues/1466, https://github.com/geonetwork/core-geonetwork/issues/634, https://github.com/geonetwork/core-geonetwork/issues/1003.
 
 
-#### Solr configuration
-
-Sample query [http://localhost:8984/solr/catalog_srv_shard1_replica1/spell?q=bosin&spellcheck=true&spellcheck.collateParam.q.op=AND](http://localhost:8984/solr/catalog_srv_shard1_replica1/spell?q=bosin&spellcheck=true&spellcheck.collateParam.q.op=AND)
-
-Spellcheck and suggestion configuration is made in:
-* solrconfig.xml: define module configuration
-* schema: define which fields use to build the dictionary (currently, title, tags, abstract)
-
-
-Response contains a dedicated ```spellcheck``` and ```suggestion``` section:
-```
-<response>
-<result name="response" numFound="0" start="0"/>
-<lst name="spellcheck">
- <lst name="suggestions">
-  <lst name="bosin">
-  <int name="numFound">1</int>
-  <int name="startOffset">0</int>
-  <int name="endOffset">5</int>
-  <int name="origFreq">0</int>
-  <arr name="suggestion">
-   <lst>
-    <str name="word">basins</str>
-    <int name="freq">1</int>
-   </lst>
-  </arr>
- </lst>
-</lst>
-<bool name="correctlySpelled">false</bool>
-<lst name="collations">
- <lst name="collation">
-  <str name="collationQuery">basins</str>
-  <int name="hits">1</int>
-  <lst name="misspellingsAndCorrections">
-  <str name="bosin">basins</str>
-```
-
-#### More work required
-
-* Configure the dictionary updates (on commit ?)
-* Add from the admin the capability to rebuild the dictionary
- * "Also don't forget to build the spellcheck dictionary before you use it:"
- * URL to trigger dictionnary update http://localhost:8984/solr/catalog_srv_shard1_replica1/select?&suggest=true&suggest.dictionary=mainSuggester&suggest.buildAll=true
-
 
 ## Find similar document 
 
@@ -279,8 +235,59 @@ To be tested.
 
 ## Misc.
 
-Also some functionalities like synonyms were not tested in that context but can be useful to improve search.
 
+
+***
+
+# Technical analysis & configuration
+
+## Suggestion
+
+
+#### Solr configuration
+
+
+Sample query [http://localhost:8984/solr/catalog_srv_shard1_replica1/spell?q=bosin&spellcheck=true&spellcheck.collateParam.q.op=AND](http://localhost:8984/solr/catalog_srv_shard1_replica1/spell?q=bosin&spellcheck=true&spellcheck.collateParam.q.op=AND)
+
+Spellcheck and suggestion configuration is made in:
+* solrconfig.xml: define module configuration
+* schema: define which fields use to build the dictionary (currently, title, tags, abstract)
+
+
+Response contains a dedicated ```spellcheck``` and ```suggestion``` section:
+```
+<response>
+<result name="response" numFound="0" start="0"/>
+<lst name="spellcheck">
+ <lst name="suggestions">
+  <lst name="bosin">
+  <int name="numFound">1</int>
+  <int name="startOffset">0</int>
+  <int name="endOffset">5</int>
+  <int name="origFreq">0</int>
+  <arr name="suggestion">
+   <lst>
+    <str name="word">basins</str>
+    <int name="freq">1</int>
+   </lst>
+  </arr>
+ </lst>
+</lst>
+<bool name="correctlySpelled">false</bool>
+<lst name="collations">
+ <lst name="collation">
+  <str name="collationQuery">basins</str>
+  <int name="hits">1</int>
+  <lst name="misspellingsAndCorrections">
+  <str name="bosin">basins</str>
+```
+
+#### More work required
+
+* Configure the dictionary updates (on commit ?)
+* Add from the admin the capability to rebuild the dictionary
+ * "Also don't forget to build the spellcheck dictionary before you use it:"
+ * URL to trigger dictionnary update http://localhost:8984/solr/catalog_srv_shard1_replica1/select?&suggest=true&suggest.dictionary=mainSuggester&suggest.buildAll=true
 
 # Client search application
 
@@ -399,3 +406,5 @@ More work required:
 * Remove Lucene* (ie. deps, index, config)
 * Field constants - Move all Solr fields in one class in a module that all other modules can access https://github.com/geonetwork/core-geonetwork/blob/develop/core/src/main/java/org/fao/geonet/kernel/search/LuceneIndexField.java and https://github.com/geonetwork/core-geonetwork/blob/develop/core/src/main/java/org/fao/geonet/constants/Geonet.java#L624
 * Client / Drop all ```@json``` and drop this mode in favour of _content_type
+
+***
