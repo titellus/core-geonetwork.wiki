@@ -15,6 +15,10 @@ Based on the [WFS data indexing](https://github.com/geonetwork/core-geonetwork/w
 
 This codesprint focus on starting the move to Solr in order to identify main issues & risks / main benefits and draw a roadmap in order to then look for funding. This document sum-up what has been done so far and illustrate features that could be relevant for GeoNetwork.
 
+![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWRFB1WnpXcE14RjQ)
+
+
+
 # Codesprint main target
 
 * Analyze how to move to Solr
