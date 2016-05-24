@@ -64,20 +64,20 @@ First experiments:
 
 Example of suggestions and similar words:
 
-![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWM04zR0IzMHhPMnM)
+![draft](http://files.titellus.net/doc/velo.png)
 
 
-![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWb2p3VFZxSWNzOVE)
+![draft](http://files.titellus.net/doc/suggestions.png)
 
 
 Examples on typos:
 
-![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWNm9FZGNUSzZrazg)
+![draft](http://files.titellus.net/doc/spellcheck.png)
 
 
 Spell check also works on phrases:
 
-![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWTWpvV1NncUNCRUU)
+![draft](http://files.titellus.net/doc/spellcheckonphrase.png)
 
 
 
@@ -92,7 +92,7 @@ Using "MoreLikeThis" component, easily provide **similar document to the one you
 eg. search for ortho imagery, when you retrieve an image for 2015, you also have similar images in 2009, 2012. More like this response is structured that way
 
 
-![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWWDFKdktqa2g3Q28)
+![draft](http://files.titellus.net/doc/morelikethis.png)
 
 
 
@@ -117,7 +117,7 @@ It extends the use of thesaurus in GeoNetwork currently only broader/narrower re
 
 [Query syntax](https://cwiki.apache.org/confluence/display/solr/The+Standard+Query+Parser) could be used to make more flexible searches:
 
-![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWNDhuSS04YlVYN2s)
+![draft](http://files.titellus.net/doc/finetunequeries.png)
 
 
 Search and index analysis chain is also better configured and will avoid search errors like when [searching on full title](https://github.com/geonetwork/core-geonetwork/issues/1003).
@@ -128,7 +128,7 @@ Search and index analysis chain is also better configured and will avoid search 
 The [Highlighter module](https://cwiki.apache.org/confluence/display/solr/Standard+Highlighter) provides the capability to highlight matching words in results eg. in abstract.
 
 
-![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWa1g5QW5LZUczaEE)
+![draft](http://files.titellus.net/doc/highlight.png)
 
 
 * Sample query: http://localhost:8984/solr/catalog_srv_shard1_replica1/select?q=map&rows=1&wt=json&indent=true&hl=true&hl.fl=resource*&hl.simple.pre=%3Cstrong%3E&hl.simple.post=%3C%2Fstrong%3E
@@ -152,7 +152,7 @@ Note: Field MUST be tokenized. eg. does not work with String, should use text_ge
 
 Instead of using the server config-summary.xml which defines a predefined list of facets, Solr **allows to create facet on any fields**. The client could easily request any facets required. For example, the WFS feature data filter computes automatically facets on all feature attributes. It computes statistics on field for numeric and date type fields and compute facet configuration on-the-fly:
 
-![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWRjJUeUZXeHBUemc)
+![draft](http://files.titellus.net/doc/autofacetsonfeatures.png)
 
 
 GeoNetwork facet only support term facet returning a list of values with a count of records. More advanced [facetting could be done with Solr](https://cwiki.apache.org/confluence/display/solr/Faceting):
@@ -161,7 +161,7 @@ GeoNetwork facet only support term facet returning a list of values with a count
 * heatmap (for geometry)
 * pivot
 
-![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWTFlLZWtiQ0h5bzA)
+![draft](http://files.titellus.net/doc/featurespatialfilter.png)
 
 
 Pivot can also be quite flexible using the new [Solr facet API](http://yonik.com/json-facet-api/) allowing multilevel facets. User could for example request:
