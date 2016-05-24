@@ -65,9 +65,12 @@ Spell check also works on phrase
 ![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWTWpvV1NncUNCRUU)
 
 
-Suggestion is based on a search and could not provide terms that are not matching results as current implemtation does (see https://github.com/geonetwork/core-geonetwork/issues/1466, https://github.com/geonetwork/core-geonetwork/issues/634, https://github.com/geonetwork/core-geonetwork/issues/1003.
+Suggestion is based on a search and could not provide terms that are not matching results as current implementation does (see https://github.com/geonetwork/core-geonetwork/issues/1466, https://github.com/geonetwork/core-geonetwork/issues/634, https://github.com/geonetwork/core-geonetwork/issues/1003.
 
 ![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWb2p3VFZxSWNzOVE)
+
+![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWM04zR0IzMHhPMnM)
+
 
 
 ### Configuration
@@ -379,4 +382,3 @@ More work required:
 * Remove Lucene* (ie. deps, index, config)
 * Field constants - Move all Solr fields in one class in a module that all other modules can access https://github.com/geonetwork/core-geonetwork/blob/develop/core/src/main/java/org/fao/geonet/kernel/search/LuceneIndexField.java and https://github.com/geonetwork/core-geonetwork/blob/develop/core/src/main/java/org/fao/geonet/constants/Geonet.java#L624
 * Client / Drop all ```@json``` and drop this mode in favour of _content_type
-
