@@ -26,7 +26,7 @@ This codesprint focus on starting the move to Solr in order to identify main iss
 * Illustrate with a simple search interface providing the capability to search on metadata and datasets
 
 
-![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWRFB1WnpXcE14RjQ)
+![draft](http://files.titellus.net/doc/velo.png)
 
 
 # Technical overview
