@@ -46,17 +46,9 @@ Source code: https://github.com/titellus/core-geonetwork/tree/solr
 First experiments:
 
 * Geographic features https://www.youtube.com/watch?v=VFiQEi0U-yc (indexing, attribute table view, facetting, heatmaps)
-* (Meta)data search https://www.youtube.com/watch?v=3FyugQMxaiE
+* (Meta)data search https://www.youtube.com/watch?v=3FyugQMxaiE for search in metadata and data at the same time
 
 
-## Fine tuned queries
-
-[Query syntax](https://cwiki.apache.org/confluence/display/solr/The+Standard+Query+Parser) could be used to make more flexible searches:
-
-![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWNDhuSS04YlVYN2s)
-
-
-Search and index analysis chain is also better configured and will avoid search errors like when [searching on full title](https://github.com/geonetwork/core-geonetwork/issues/1003).
 
 ## Spellcheck & suggestion
 
@@ -117,6 +109,27 @@ Response contains a dedicated ```spellcheck``` and ```suggestion``` section:
 * Add from the admin the capability to rebuild the dictionary
  * "Also don't forget to build the spellcheck dictionary before you use it:"
  * URL to trigger dictionnary update http://localhost:8984/solr/catalog_srv_shard1_replica1/select?&suggest=true&suggest.dictionary=mainSuggester&suggest.buildAll=true
+
+
+## Find similar document 
+
+Using "MoreLikeThis" component, easily provide similar document to the one you're currently looking at (eg. other versions of the same dataset). See https://cwiki.apache.org/confluence/display/solr/MoreLikeThis
+
+
+## Boosting
+
+Search can know boost on specific fields (eg. give more score for match in the title) using Solr search API.
+
+
+
+## Fine tuned queries
+
+[Query syntax](https://cwiki.apache.org/confluence/display/solr/The+Standard+Query+Parser) could be used to make more flexible searches:
+
+![draft](https://drive.google.com/uc?export=download&id=0BwyvNKYgG4ZWNDhuSS04YlVYN2s)
+
+
+Search and index analysis chain is also better configured and will avoid search errors like when [searching on full title](https://github.com/geonetwork/core-geonetwork/issues/1003).
 
 
 ## Highlighting
