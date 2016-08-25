@@ -48,6 +48,9 @@ GeoNetwork major changes:
 * Integrate cleaning PR ie. Remove ExtJS UI, Old XSL services, Z39.50 server 
 
 
+# Work
+
+See branch https://github.com/titellus/core-geonetwork/tree/solr
 
 # Preview of improvements
 
