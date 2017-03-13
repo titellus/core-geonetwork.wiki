@@ -27,7 +27,10 @@ java -Xms2g -Xmx4g -Dmime-mappings=..\web\geonetwork\WEB-INF\mime-types.properti
 
 ```
 
-
+* Mise à jour des URLS
+```
+UPDATE metadata SET data = replace(data, 'catunece', 'cat_eecca');
+```
 
 ## TODO
 
